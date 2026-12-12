@@ -6,6 +6,7 @@ import { useLocalClock } from "@/hooks/use-local-clock";
 const links = [
   { label: "Index", href: "#hero", id: "hero" },
   { label: "About", href: "#about", id: "about" },
+  { label: "Candrana", href: "#candrana", id: "candrana" },
   { label: "Work", href: "#work", id: "work" },
   { label: "Skills", href: "#skills", id: "skills" },
   { label: "Log", href: "#activity", id: "activity" },

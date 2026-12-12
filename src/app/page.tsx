@@ -3,6 +3,7 @@ import Navbar from "@/components/portfolio/navbar";
 import SideRail from "@/components/portfolio/side-rail";
 import Hero from "@/components/portfolio/hero";
 import About from "@/components/portfolio/about";
+import Candrana from "@/components/portfolio/candrana";
 import Projects from "@/components/portfolio/projects";
 import Testimonials from "@/components/portfolio/testimonials";
 import Skills from "@/components/portfolio/skills";
@@ -24,6 +25,7 @@ export default async function Home() {
       <main className="flex-1">
         <Hero />
         <About />
+        <Candrana memoryVersion={versions["alertxsto/luminary-memory"]} />
         <Projects versions={versions} />
         <Testimonials />
         <Skills />

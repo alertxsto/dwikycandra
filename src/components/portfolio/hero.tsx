@@ -33,15 +33,7 @@ export default function Hero() {
           <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
           Open for work
         </span>
-        <a
-          href="https://candrana.web.id"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-cursor="hover"
-          className="transition-colors hover:text-accent"
-        >
-          Founder of Candrana
-        </a>
+        <span>Indonesia, UTC+7</span>
       </motion.div>
 
       <div className="relative z-10 flex flex-1 flex-col justify-center py-10">
@@ -53,6 +45,15 @@ export default function Hero() {
           transition={{ delay: 0.7, duration: 0.6 }}
           className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[minmax(0,34rem)_auto] md:items-end md:justify-between"
         >
+          <div>
+          <a
+            href="#candrana"
+            data-cursor="hover"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-current" />
+            Founder of Candrana, a startup building self-hosted AI tools
+          </a>
           <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
             I design and ship{" "}
             <span className="font-medium text-foreground">
@@ -61,6 +62,7 @@ export default function Hero() {
             , from operational tools and data products to interfaces that help
             people decide and move. Research, build, ship.
           </p>
+          </div>
           <div className="flex items-center gap-3 text-sm font-medium">
             <a
               href="#work"
@@ -97,7 +99,7 @@ export default function Hero() {
           Scroll to explore
         </a>
         <div className="font-mono text-[10px] md:text-xs text-muted-foreground text-right xl:hidden">
-          <div>(01 / 06)</div>
+          <div>(01 / 07)</div>
           <div className="text-accent">Index</div>
         </div>
       </motion.div>

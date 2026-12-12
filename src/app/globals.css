@@ -1193,3 +1193,9 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Seven nav links do not fit on narrow phones: drop the two least important ones */
+@media (max-width: 480px) {
+  .site-nav a[href="#activity"],
+  .site-nav a[href="#skills"] { display: none; }
+}

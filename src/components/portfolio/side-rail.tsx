@@ -2,14 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 
 const sections = [
   { id: "hero", num: "01", label: "Index" },
   { id: "about", num: "02", label: "About" },
-  { id: "work", num: "03", label: "Work" },
-  { id: "skills", num: "04", label: "Skills" },
-  { id: "activity", num: "05", label: "Activity" },
-  { id: "contact", num: "06", label: "Contact" },
+  { id: "candrana", num: "03", label: "Candrana" },
+  { id: "work", num: "04", label: "Work" },
+  { id: "skills", num: "05", label: "Skills" },
+  { id: "activity", num: "06", label: "Activity" },
+  { id: "contact", num: "07", label: "Contact" },
 ];
 
 const TICKS = 100;
@@ -75,6 +77,7 @@ export default function SideRail() {
   }, []);
 
   const current = sections[active];
+  const onLime = current.id === "candrana";
   const upcoming = sections.slice(active + 1, active + 4);
 
   return (
@@ -84,6 +87,17 @@ export default function SideRail() {
       transition={{ delay: 1.2, duration: 0.6 }}
       className="pointer-events-none fixed inset-y-0 right-0 z-40 hidden w-[132px] xl:block"
       aria-label="Section navigation"
+      // Over the lime Candrana band the light ruler would vanish: swap to dark ink.
+      style={
+        onLime
+          ? ({
+              "--accent": "oklch(0.2 0.02 130)",
+              "--foreground": "oklch(0.2 0.02 130)",
+              "--muted-foreground": "oklch(0.3 0.03 130 / 0.8)",
+              "--border": "oklch(0.2 0.02 130 / 0.25)",
+            } as CSSProperties)
+          : undefined
+      }
     >
       {/* Current section */}
       <div className="absolute right-6 top-24 text-right font-mono uppercase">
