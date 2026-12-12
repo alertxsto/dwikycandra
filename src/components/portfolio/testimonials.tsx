@@ -63,12 +63,12 @@ export default function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="font-display font-medium text-[clamp(1.75rem,4vw,3.5rem)] leading-tight tracking-tight max-w-4xl mb-16 md:mb-20"
+          className="font-display font-semibold text-[clamp(2rem,5vw,4.5rem)] leading-[1.02] tracking-[-0.03em] max-w-4xl mb-16 md:mb-20"
         >
           Selected signals from work, study, and shipping.
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 gap-px bg-border border border-border">
+        <div className="grid md:grid-cols-2 gap-4">
           {testimonials.map((t, i) => (
             <motion.figure
               key={i}
@@ -76,15 +76,15 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08, duration: 0.5 }}
-              className="bg-background p-8 md:p-10 group hover:bg-accent hover:text-accent-foreground transition-colors duration-300 relative flex flex-col"
+              className="rounded-3xl bg-card p-8 md:p-10 group hover:bg-accent hover:text-accent-foreground transition-colors duration-300 relative flex flex-col"
               data-cursor="hover"
             >
               {/* Big metric: the visual hook */}
               <div className="flex items-baseline gap-3 mb-6">
-                <span className="font-display font-bold text-[clamp(3.5rem,8vw,6rem)] leading-none tracking-tighter text-accent group-hover:text-accent-foreground transition-colors">
+                <span className="font-display font-extrabold [font-stretch:84%] text-[clamp(3.5rem,8vw,6rem)] leading-none tracking-[0.005em] text-accent group-hover:text-accent-foreground transition-colors">
                   {t.metric}
                 </span>
-                <span className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-muted-foreground group-hover:text-accent-foreground/70 transition-colors pb-2">
+                <span className="text-xs md:text-xs text-muted-foreground group-hover:text-accent-foreground/70 transition-colors pb-2">
                   {t.metricLabel}
                 </span>
               </div>
@@ -94,14 +94,14 @@ export default function Testimonials() {
               </blockquote>
 
               <figcaption className="flex items-center gap-3 pt-6 border-t border-border group-hover:border-accent-foreground/20 transition-colors">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-accent group-hover:text-accent-foreground">
+                <div className="text-xs text-accent group-hover:text-accent-foreground">
                   {String(i + 1).padStart(2, "0")} / 04
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-semibold text-sm truncate">
                     {t.who}
                   </div>
-                  <div className="font-mono text-[10px] text-muted-foreground group-hover:text-accent-foreground/60 uppercase tracking-wider truncate">
+                  <div className="text-xs text-muted-foreground group-hover:text-accent-foreground/60 truncate">
                     {t.role}
                   </div>
                 </div>

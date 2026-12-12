@@ -47,8 +47,8 @@ const skillGroups: SkillGroup[] = [
                         "Model Evaluation",
                         "RAG Systems",
                 ],
-                accent: "text-lime-300",
-                pillAccent: "hover:bg-lime-300 hover:text-lime-950 hover:border-lime-300",
+                accent: "text-foreground",
+                pillAccent: "hover:bg-accent hover:text-accent-foreground hover:border-accent",
         },
         {
                 title: "Infrastructure",
@@ -62,8 +62,8 @@ const skillGroups: SkillGroup[] = [
                         "SQLite",
                         "Btrfs",
                 ],
-                accent: "text-cyan-300",
-                pillAccent: "hover:bg-cyan-300 hover:text-cyan-950 hover:border-cyan-300",
+                accent: "text-foreground",
+                pillAccent: "hover:bg-accent hover:text-accent-foreground hover:border-accent",
         },
         {
                 title: "Product Interfaces",
@@ -76,7 +76,7 @@ const skillGroups: SkillGroup[] = [
                         "Motion design",
                 ],
                 accent: "text-foreground",
-                pillAccent: "hover:bg-foreground hover:text-background hover:border-foreground",
+                pillAccent: "hover:bg-accent hover:text-accent-foreground hover:border-accent",
         },
         {
                 title: "Data & Backend",
@@ -88,8 +88,8 @@ const skillGroups: SkillGroup[] = [
                         "FastAPI",
                         "Prisma",
                 ],
-                accent: "text-orange-300",
-                pillAccent: "hover:bg-orange-300 hover:text-orange-950 hover:border-orange-300",
+                accent: "text-foreground",
+                pillAccent: "hover:bg-accent hover:text-accent-foreground hover:border-accent",
         },
 ];
 
@@ -204,13 +204,13 @@ export default function Skills() {
                                                 }}
                                                 viewport={{ once: true }}
                                                 transition={{ duration: 0.7 }}
-                                                className="font-display font-medium text-[clamp(2rem,5vw,4.5rem)] leading-tight tracking-tight max-w-4xl mb-16 md:mb-24"
+                                                className="font-display font-semibold text-[clamp(2rem,5.5vw,5rem)] leading-[1.02] tracking-tight max-w-4xl mb-16 md:mb-24"
                                         >
                                                 The tools change. The systems
                                                 thinking stays.
                                         </motion.h2>
 
-                                        <div className="grid md:grid-cols-2 gap-px bg-border border border-border">
+                                        <div className="grid md:grid-cols-2 gap-4">
                                                 {skillGroups.map((g, gi) => (
                                                         <motion.div
                                                                 key={g.title}
@@ -231,11 +231,11 @@ export default function Skills() {
                                                                                 0.08,
                                                                         duration: 0.5,
                                                                 }}
-                                                                className="bg-background p-8 md:p-12 group hover:bg-secondary transition-colors"
+                                                                className="rounded-3xl bg-card p-8 md:p-12 group transition-colors"
                                                         >
                                                                 <div className="flex items-baseline justify-between mb-8">
                                                                         <h3
-                                                                                className={`font-display font-bold text-3xl md:text-5xl tracking-tight ${g.accent}`}
+                                                                                className={`font-display font-extrabold [font-stretch:84%] text-3xl md:text-5xl tracking-[0.005em] ${g.accent}`}
                                                                         >
                                                                                 {
                                                                                         g.title
@@ -263,7 +263,7 @@ export default function Skills() {
                                                                                                         it
                                                                                                 }
                                                                                                 data-cursor="hover"
-                                                                                                className={`font-mono text-sm md:text-base px-3 md:px-4 py-1.5 md:py-2 border border-border rounded-full transition-all cursor-default ${g.pillAccent}`}
+                                                                                                className={`text-sm md:text-base font-medium px-3 md:px-4 py-1.5 md:py-2 border border-border rounded-full transition-all cursor-default ${g.pillAccent}`}
                                                                                         >
                                                                                                 {
                                                                                                         it

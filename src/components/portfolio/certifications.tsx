@@ -101,7 +101,7 @@ function CertRow({ c, index, isOpen, onToggle }: { c: Cert; index: number; isOpe
               ({c.num})
             </span>
             <div className="min-w-0 flex-1">
-              <div className="font-mono text-[10px] md:text-xs uppercase tracking-wider text-accent mb-1.5">
+              <div className="text-xs md:text-xs text-accent mb-1.5">
                 {c.issuer}
               </div>
               <h4 className="font-display font-semibold text-xl md:text-3xl tracking-tight leading-tight group-hover:translate-x-1 transition-transform duration-300">
@@ -115,7 +115,7 @@ function CertRow({ c, index, isOpen, onToggle }: { c: Cert; index: number; isOpe
               <div className="font-display font-bold text-2xl md:text-4xl leading-none tracking-tight text-accent">
                 {c.metric}
               </div>
-              <div className="font-mono text-[9px] md:text-[10px] uppercase tracking-wider text-muted-foreground mt-1">
+              <div className="text-[9px] md:text-xs text-muted-foreground mt-1">
                 {c.metricLabel}
               </div>
             </div>
@@ -145,8 +145,8 @@ function CertRow({ c, index, isOpen, onToggle }: { c: Cert; index: number; isOpe
             <div className="grid md:grid-cols-12 gap-6 md:gap-10 py-6 md:py-10 pl-2 md:pl-4">
               {/* Detail */}
               <div className="md:col-span-6">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-accent mb-3">
-                  [Overview]
+                <div className="text-xs text-accent mb-3">
+                  Overview
                 </div>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-5">
                   {c.detail}
@@ -156,7 +156,7 @@ function CertRow({ c, index, isOpen, onToggle }: { c: Cert; index: number; isOpe
                     href={c.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-foreground hover:text-accent transition-colors group/link"
+                    className="inline-flex items-center gap-1.5 text-sm text-foreground hover:text-accent transition-colors group/link"
                     data-cursor="hover"
                   >
                     Visit program
@@ -170,8 +170,8 @@ function CertRow({ c, index, isOpen, onToggle }: { c: Cert; index: number; isOpe
 
               {/* Key takeaways */}
               <div className="md:col-span-6">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-accent mb-3">
-                  [Key Takeaways]
+                <div className="text-xs text-accent mb-3">
+                  Key takeaways
                 </div>
                 <ul className="space-y-2">
                   {c.takeaways.map((t, i) => (
@@ -204,12 +204,12 @@ export default function Certifications() {
     <div className="mt-20 md:mt-32">
       <div className="flex items-center gap-4 mb-10 md:mb-14">
         <Award size={16} className="text-accent" />
-        <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+        <span className="text-sm text-muted-foreground">
           Certifications & Programs
         </span>
         <div className="flex-1 h-px bg-border" />
-        <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          (04 · Click to expand)
+        <span className="text-sm text-muted-foreground">
+          4 programs, tap to expand
         </span>
       </div>
 

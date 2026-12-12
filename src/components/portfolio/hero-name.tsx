@@ -79,7 +79,7 @@ export default function HeroName() {
   return (
     <h1
       ref={root}
-      className="relative select-none [--r:clamp(100px,12vw,200px)]"
+      className="name-in relative select-none [--r:clamp(110px,13vw,230px)]"
       style={{ ["--lx" as string]: "64%", ["--ly" as string]: "50%" }}
     >
       <span className="sr-only">Dwiky Candra</span>

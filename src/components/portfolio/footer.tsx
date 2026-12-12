@@ -16,13 +16,13 @@ export default function Footer() {
 
       {/* Giant footer text */}
       <div className="overflow-hidden px-6 md:px-10 pt-16 md:pt-24">
-        <div className="font-display font-extrabold uppercase tracking-[0.005em] leading-[0.8] [font-stretch:84%] text-[clamp(4rem,18vw,16rem)] text-foreground/[0.16]">
+        <div className="font-display font-extrabold tracking-[0.005em] leading-[0.8] [font-stretch:84%] text-[clamp(4rem,18vw,16rem)] text-foreground/[0.16]">
           DWIKY
         </div>
       </div>
 
       {/* Meta row */}
-      <div className="px-6 md:px-10 py-8 border-t border-border flex flex-col md:flex-row justify-between gap-6 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <div className="px-6 md:px-10 py-8 border-t border-border flex flex-col md:flex-row justify-between gap-6 text-sm text-muted-foreground">
         <div className="flex flex-wrap gap-6">
           <span>© 2026 Dwiky Candra</span>
           <span className="hidden md:inline">·</span>

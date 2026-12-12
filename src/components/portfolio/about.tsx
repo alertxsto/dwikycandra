@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Certifications from "./certifications";
 
@@ -60,6 +60,44 @@ const stats = [
   },
 ];
 
+const statement: { t: string; hl?: boolean }[] = [
+  { t: "I build " },
+  { t: "systems that make complex work clearer", hl: true },
+  { t: ": products, interfaces, and infrastructure that help people understand, decide, and ship." },
+];
+const words = statement.flatMap((seg) =>
+  seg.t.split(/(?<=\s)|(?=:)/).filter(Boolean).map((w) => ({ w, hl: !!seg.hl })),
+);
+
+function Word({ w, hl, i, progress }: { w: string; hl: boolean; i: number; progress: MotionValue<number> }) {
+  const n = words.length;
+  const opacity = useTransform(progress, [i / n, (i + 1) / n], [0.2, 1]);
+  return (
+    <motion.span
+      style={{ opacity }}
+      className={hl ? "underline decoration-accent decoration-[0.06em] underline-offset-[0.14em]" : undefined}
+    >
+      {w}
+    </motion.span>
+  );
+}
+
+// The statement lights up word by word as it scrolls through the viewport.
+function Statement() {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
+  return (
+    <h2
+      ref={ref}
+      className="font-display font-semibold tracking-[-0.03em] leading-[1.05] text-[clamp(2.25rem,6.4vw,6rem)] max-w-6xl"
+    >
+      {words.map((x, i) => (
+        <Word key={i} {...x} i={i} progress={scrollYProgress} />
+      ))}
+    </h2>
+  );
+}
+
 export default function About() {
   return (
     <section
@@ -75,21 +113,7 @@ export default function About() {
           <div className="flex-1 h-px bg-border" />
         </div>
 
-        {/* Big intro text */}
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display font-medium tracking-[-0.03em] leading-[1.05] text-[clamp(2rem,6vw,5.5rem)] max-w-6xl"
-        >
-          I build{" "}
-          <span className="underline decoration-accent decoration-[0.06em] underline-offset-[0.14em]">
-            systems that make complex work clearer
-          </span>
-          : products, interfaces, and infrastructure that help people
-          understand, decide, and ship.
-        </motion.h2>
+        <Statement />
 
         {/* Ledger: one fact per row */}
         <div className="mt-20 md:mt-32 border-t border-border">
@@ -102,7 +126,7 @@ export default function About() {
               transition={{ delay: i * 0.08, duration: 0.5 }}
               className="grid grid-cols-[minmax(6.5rem,0.9fr)_2fr] items-baseline gap-x-6 border-b border-border py-6 md:grid-cols-[minmax(0,1fr)_1.2fr_1.4fr] md:py-8"
             >
-              <div className="font-display text-[clamp(2.75rem,7vw,5.5rem)] font-extrabold leading-none tracking-[-0.04em] [font-stretch:75%]">
+              <div className="font-display text-[clamp(2.75rem,7vw,5.5rem)] font-extrabold leading-none tracking-[0.005em] [font-stretch:84%]">
                 <Counter to={s.value} suffix={s.suffix} />
               </div>
               <div className="text-lg font-semibold md:text-2xl">{s.label}</div>

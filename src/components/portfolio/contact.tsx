@@ -94,7 +94,7 @@ export default function Contact() {
             Need a system to make the hard part clearer?
           </div>
 
-          <h2 className="font-display font-bold leading-[0.85] tracking-[-0.04em] text-[clamp(3rem,12vw,12rem)]">
+          <h2 className="font-display font-extrabold [font-stretch:84%] leading-[0.82] tracking-[0.005em] text-[clamp(3.5rem,15vw,14rem)]">
             <span className="block">LET&apos;S</span>
             <span className="block text-accent">BUILD.</span>
           </h2>
@@ -102,7 +102,7 @@ export default function Contact() {
           <button
             onClick={copyEmail}
             data-cursor="hover"
-            className="group mt-12 inline-flex items-center gap-4 font-display font-semibold text-xl md:text-3xl border-b-2 border-foreground pb-2 hover:text-accent hover:border-accent transition-colors max-w-full break-all"
+            className="group mt-12 inline-flex items-center gap-4 rounded-full bg-accent px-6 py-4 font-display font-semibold text-lg md:text-2xl text-accent-foreground hover:-translate-y-0.5 transition-transform max-w-full break-all"
           >
             <Mail
               size={28}
@@ -117,7 +117,7 @@ export default function Contact() {
         </motion.div>
 
         {/* Socials grid; Location spans the last row */}
-        <div className="mt-24 md:mt-32 grid grid-cols-2 md:grid-cols-3 gap-px bg-border border border-border">
+        <div className="mt-24 md:mt-32 grid grid-cols-2 md:grid-cols-3 gap-3">
           {socials.map((s, i) => (
             <motion.a
               key={s.label}
@@ -130,11 +130,11 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05, duration: 0.4 }}
-              className="bg-background p-6 md:p-8 group hover:bg-accent hover:text-accent-foreground transition-colors flex items-baseline justify-between"
+              className="rounded-2xl bg-card p-6 md:p-8 group hover:bg-accent hover:text-accent-foreground transition-colors flex items-baseline justify-between"
               data-cursor="hover"
             >
               <div>
-                <div className="font-mono text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground group-hover:text-accent-foreground/70 mb-2">
+                <div className="text-xs md:text-xs text-muted-foreground group-hover:text-accent-foreground/70 mb-2">
                   {s.label}
                 </div>
                 <div className="font-display font-semibold text-base md:text-xl break-all">
@@ -154,10 +154,10 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: socials.length * 0.05, duration: 0.4 }}
-            className="col-span-2 md:col-span-3 bg-secondary p-6 md:p-8 flex items-baseline justify-between"
+            className="col-span-2 md:col-span-3 rounded-2xl border border-border p-6 md:p-8 flex items-baseline justify-between"
           >
             <div>
-              <div className="font-mono text-[10px] md:text-xs uppercase tracking-wider text-accent mb-2 flex items-center gap-1.5">
+              <div className="text-xs md:text-xs text-accent mb-2 flex items-center gap-1.5">
                 <MapPin size={11} />
                 Location
               </div>

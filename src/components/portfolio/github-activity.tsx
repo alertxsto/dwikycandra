@@ -117,18 +117,18 @@ export default function GithubActivity() {
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-12 flex items-center gap-4 md:mb-20">
           <GitBranch size={16} className="text-accent" aria-hidden="true" />
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <span className="text-sm text-muted-foreground">
             Activity
           </span>
           <div className="h-px flex-1 bg-border" />
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <span className="text-sm text-muted-foreground">
             12 months
           </span>
         </div>
 
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_240px] md:items-end md:gap-20">
           <div>
-            <h2 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,6rem)] font-medium leading-[0.92] tracking-[-0.06em]">
+            <h2 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,6rem)] font-semibold leading-[1] tracking-[-0.03em]">
               Keep shipping. Let the trail speak.
             </h2>
           </div>
@@ -141,7 +141,7 @@ export default function GithubActivity() {
               href="https://github.com/alertxsto"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-foreground transition-colors hover:text-accent"
+              className="mt-5 inline-flex items-center gap-2 text-sm text-foreground transition-colors hover:text-accent"
               data-cursor="hover"
             >
               Open GitHub <ArrowUpRight size={14} aria-hidden="true" />

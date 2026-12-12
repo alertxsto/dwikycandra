@@ -913,14 +913,14 @@ function ProjectRow({
         >
           <div className="project-row-header relative z-[2]">
             <div className="project-row-title flex min-w-0 items-baseline gap-4 md:gap-10">
-              <span className="shrink-0 font-mono text-xs text-muted-foreground group-hover:text-accent-foreground md:text-sm">
-                ({project.num})
+              <span className="shrink-0 text-sm text-muted-foreground tabular-nums group-hover:text-accent-foreground md:text-base">
+                {project.num}
               </span>
               <h3 className="project-title group-hover:translate-x-2 transition-transform duration-500">
                 {project.title}
               </h3>
             </div>
-            <div className="project-row-meta hidden shrink-0 items-baseline font-mono text-xs uppercase tracking-wider md:flex">
+            <div className="project-row-meta hidden shrink-0 items-baseline text-sm md:flex">
               <span className="project-row-status text-muted-foreground">
                 {project.status ?? project.year}
               </span>
@@ -982,7 +982,7 @@ function ProjectRow({
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/link inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-foreground transition-colors hover:text-accent"
+                        className="group/link inline-flex items-center gap-1.5 text-sm text-foreground transition-colors hover:text-accent"
                         data-cursor="hover"
                       >
                         {link.label}
@@ -997,8 +997,8 @@ function ProjectRow({
                 </div>
 
                 <div className="md:col-span-5">
-                  <div className="mb-4 font-mono text-[10px] uppercase tracking-widest text-accent">
-                    [Key Features]
+                  <div className="mb-4 text-xs text-accent">
+                    What it does
                   </div>
                   <ul className="space-y-2.5">
                     {project.features.map((feature) => {
@@ -1021,8 +1021,8 @@ function ProjectRow({
                 </div>
 
                 <div className="md:col-span-3">
-                  <div className="mb-4 font-mono text-[10px] uppercase tracking-widest text-accent">
-                    [Metrics]
+                  <div className="mb-4 text-xs text-accent">
+                    By the numbers
                   </div>
                   <div className="space-y-5">
                     {project.metrics.map((metric) => (
@@ -1038,7 +1038,7 @@ function ProjectRow({
                         >
                           {metric.value}
                         </div>
-                        <div className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                        <div className="mt-1.5 text-xs text-muted-foreground">
                           {metric.label}
                         </div>
                       </div>
@@ -1176,10 +1176,10 @@ export default function Projects({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-16 max-w-5xl font-display text-[clamp(2.25rem,5vw,5rem)] font-medium leading-tight tracking-[-0.05em] md:mb-24"
+          className="mb-16 max-w-5xl font-display text-[clamp(2.25rem,5.5vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] md:mb-24"
         >
           Systems, products, and interfaces built to make complex work{" "}
-          <span className="text-accent">clearer.</span>
+          <span className="underline decoration-accent decoration-[0.06em] underline-offset-[0.14em]">clearer.</span>
         </motion.h2>
 
         <div className="project-featured-heading">
