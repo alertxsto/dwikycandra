@@ -33,7 +33,15 @@ export default function Hero() {
           <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
           Open for work
         </span>
-        <span>Indonesia, UTC+7</span>
+        <a
+          href="https://candrana.web.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor="hover"
+          className="transition-colors hover:text-accent"
+        >
+          Founder of Candrana
+        </a>
       </motion.div>
 
       <div className="relative z-10 flex flex-1 flex-col justify-center py-10">

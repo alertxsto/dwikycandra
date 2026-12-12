@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Dwiky Candra",
   },
   description:
-    "Official portfolio of Dwiky Candra (@alertxsto). A systems builder creating products, data tools, interfaces, and operational software that make complex work clearer.",
+    "Official portfolio of Dwiky Candra (@alertxsto), founder of the startup Candrana. A systems builder creating products, data tools, interfaces, and operational software that make complex work clearer.",
   keywords: [
     "Dwiky Candra",
     "Dwiky",
@@ -141,10 +141,11 @@ const jsonLd = {
       name: "Dwiky Candra",
       alternateName: ["alertxsto", "Dwiky"],
       url: "https://dwikycandra.vercel.app",
-      jobTitle: "Systems Builder & Product Engineer",
+      jobTitle: "Founder of Candrana; Systems Builder & Product Engineer",
       worksFor: {
         "@type": "Organization",
-        name: "Independent Open Source Creator",
+        name: "Candrana",
+        url: "https://candrana.web.id",
       },
       sameAs: [
         "https://github.com/alertxsto",

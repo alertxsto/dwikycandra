@@ -77,7 +77,9 @@ function buildCalendar(contributions: Contribution[]): CalendarModel {
     });
   }
 
-  return { cells, weeks: Math.ceil(cells.length / 7), months };
+  // A partial first month sits two columns from the next label and would stack on it: drop it.
+  const spaced = months.filter((m, i) => i === months.length - 1 || months[i + 1].column - m.column >= 3);
+  return { cells, weeks: Math.ceil(cells.length / 7), months: spaced };
 }
 
 export default function GithubActivity() {

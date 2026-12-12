@@ -159,6 +159,19 @@ export default function About() {
               escape hatch when the happy path breaks.
             </p>
             <p>
+              I&apos;m also the founder of{" "}
+              <a
+                href="https://candrana.web.id"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground font-medium underline decoration-accent decoration-[0.08em] underline-offset-4 hover:text-accent"
+              >
+                Candrana
+              </a>
+              , the startup behind Luminary Memory, Luminary Space, and the
+              Candrana API.
+            </p>
+            <p>
               I build and maintain products such as{" "}
               <span className="text-foreground font-medium">
                 Luminary Memory

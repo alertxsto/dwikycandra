@@ -101,10 +101,10 @@ function CertRow({ c, index, isOpen, onToggle }: { c: Cert; index: number; isOpe
               {c.num}
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-xs md:text-xs text-accent mb-1.5">
+              <div className="text-xs md:text-xs text-accent group-hover:text-accent-foreground mb-1.5 transition-colors">
                 {c.issuer}
               </div>
-              <h4 className="font-display font-semibold text-xl md:text-4xl tracking-[-0.02em] leading-tight group-hover:translate-x-1 transition-transform duration-300">
+              <h4 className="font-display font-semibold text-xl md:text-4xl tracking-[-0.02em] leading-tight group-hover:translate-x-1 group-hover:text-accent-foreground transition-all duration-300">
                 {c.title}
               </h4>
             </div>
@@ -112,17 +112,17 @@ function CertRow({ c, index, isOpen, onToggle }: { c: Cert; index: number; isOpe
 
           <div className="flex items-baseline gap-4 md:gap-6 shrink-0">
             <div className="text-right">
-              <div className="font-display font-extrabold [font-stretch:84%] text-3xl md:text-5xl leading-none tracking-[0.005em] text-accent">
+              <div className="font-display font-extrabold [font-stretch:84%] text-3xl md:text-5xl leading-none tracking-[0.005em] text-accent group-hover:text-accent-foreground transition-colors">
                 {c.metric}
               </div>
-              <div className="text-[9px] md:text-xs text-muted-foreground mt-1">
+              <div className="text-[9px] md:text-xs text-muted-foreground group-hover:text-accent-foreground/70 mt-1 transition-colors">
                 {c.metricLabel}
               </div>
             </div>
-            <span className="font-mono text-xs text-muted-foreground hidden md:inline">{c.year}</span>
+            <span className="font-mono text-xs text-muted-foreground group-hover:text-accent-foreground/70 hidden md:inline">{c.year}</span>
             <ChevronDown
               size={20}
-              className={`text-muted-foreground transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+              className={`text-muted-foreground group-hover:text-accent-foreground transition-all duration-300 ${isOpen ? 'rotate-180' : ''}`}
             />
           </div>
         </div>
