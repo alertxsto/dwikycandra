@@ -38,6 +38,8 @@ export const metadata: Metadata = {
     "Systems Builder",
     "Product Engineer Indonesia",
     "Luminary Memory",
+    "Luminary Space",
+    "Candrana API",
     "Knowledge Systems",
     "ZeroCode",
     "KyDev",

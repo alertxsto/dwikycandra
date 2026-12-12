@@ -56,7 +56,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground mb-4 md:mb-6"
+          className="font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground mt-10 mb-4 md:mt-12 md:mb-6"
         >
           Systems Builder × Product Engineer
         </motion.div>
@@ -125,7 +125,7 @@ export default function Hero() {
           </span>
           Scroll to explore
         </a>
-        <div className="font-mono text-[10px] md:text-xs text-muted-foreground text-right">
+        <div className="font-mono text-[10px] md:text-xs text-muted-foreground text-right xl:hidden">
           <div>(01 / 06)</div>
           <div className="text-accent">Index</div>
         </div>

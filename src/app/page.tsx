@@ -10,8 +10,12 @@ import GithubActivity from "@/components/portfolio/github-activity";
 import Contact from "@/components/portfolio/contact";
 import Footer from "@/components/portfolio/footer";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
+import { getLatestVersions } from "@/lib/releases";
 
-export default function Home() {
+export const revalidate = 3600;
+
+export default async function Home() {
+  const versions = await getLatestVersions(["alertxsto/luminary-memory"]);
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Cursor />
@@ -20,7 +24,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <About />
-        <Projects />
+        <Projects versions={versions} />
         <Testimonials />
         <Skills />
         <GithubActivity />

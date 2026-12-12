@@ -119,7 +119,7 @@ export default function Contact() {
           </button>
         </motion.div>
 
-        {/* Socials grid: 5 cards now, no Location card */}
+        {/* Socials grid; Location spans the last row */}
         <div className="mt-24 md:mt-32 grid grid-cols-2 md:grid-cols-3 gap-px bg-border border border-border">
           {socials.map((s, i) => (
             <motion.a
@@ -157,7 +157,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: socials.length * 0.05, duration: 0.4 }}
-            className="bg-secondary p-6 md:p-8 flex items-baseline justify-between border-t border-border md:border-t-0 md:[&:nth-child(3n+1):not(:first-child)]:border-l"
+            className="col-span-2 md:col-span-3 bg-secondary p-6 md:p-8 flex items-baseline justify-between"
           >
             <div>
               <div className="font-mono text-[10px] md:text-xs uppercase tracking-wider text-accent mb-2 flex items-center gap-1.5">

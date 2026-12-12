@@ -8,6 +8,7 @@ import {
   AlertTriangle,
   ArrowUpRight,
   BarChart3,
+  BookOpen,
   Bell,
   Bot,
   Boxes,
@@ -56,6 +57,7 @@ interface Project extends ProjectFilterItem {
   hue: string;
   featured: boolean;
   status?: string;
+  repo?: string; // GitHub owner/name; when set, the latest release version replaces the static one
   links: ProjectLink[];
   techStack: string[];
   features: Feature[];
@@ -216,17 +218,15 @@ const projects: Project[] = [
     role: "Creator · Lead Architect",
     hue: "from-indigo-400 to-purple-600",
     featured: true,
-    status: "Open source · v0.3.0",
+    status: "Open source · v0.3.9",
+    repo: "alertxsto/luminary-memory",
     tagline:
-      "A lightweight, self-hosted memory layer for AI agents. Four retrieval strategies fuse scoped, evidence-backed context with DB-backed core memory and a first-class Hermes Agent provider; an OpenCode adapter is in development.",
+      "Self-hosted long-term memory for AI agents: it remembers everything and shows the model only what each turn needs. Four retrieval strategies fuse scoped, evidence-backed context with DB-backed core memory, shared across Hermes, OpenCode, pi, and omp.",
     tags: ["Python", "ONNX", "Evidence", "Hermes Agent"],
     links: [
       { label: "Live", href: "https://alertxsto.github.io/luminary-memory/" },
       { label: "Source", href: "https://github.com/alertxsto/luminary-memory" },
-      {
-        label: "OpenCode (dev)",
-        href: "https://github.com/alertxsto/luminary-memory/tree/feature/opencode-integration",
-      },
+      { label: "PyPI", href: "https://pypi.org/project/luminary-memory/" },
     ],
     techStack: [
       "Python 3.11+",
@@ -276,14 +276,110 @@ const projects: Project[] = [
       {
         icon: Bot,
         label:
-          "Hermes Agent provider supports per-turn auto-recall and bounded exact-session continuity; Pi support is not shipped",
+          "Native plugins for Hermes, OpenCode, pi, and omp add automatic recall, memory tools, and an in-agent /luminary inspector",
       },
     ],
     metrics: [
-      { label: "Version", value: "0.3.0" },
+      { label: "Version", value: "0.3.9" },
       { label: "Coverage", value: "83%" },
       { label: "Tests", value: "505+" },
       { label: "License", value: "Apache-2.0" },
+    ],
+  },
+  {
+    id: "luminary-space",
+    num: "00",
+    title: "LUMINARY SPACE",
+    category: "Knowledge Systems",
+    year: "2026",
+    role: "Creator · Product & Systems",
+    hue: "from-sky-400 to-blue-600",
+    featured: true,
+    status: "Private beta · self-hosted",
+    tagline:
+      "A self-hosted college workbench that keeps lecture PDFs, page-cited AI answers, wiki notes, flashcards, and code labs in one workspace, built for students in Indonesia.",
+    tags: ["Rust", "React", "PWA", "Self-hosted"],
+    links: [{ label: "Product page", href: "https://candrana.web.id/#space" }],
+    techStack: ["Rust", "Axum", "React 19", "Vite", "Tailwind CSS 4", "PWA"],
+    features: [
+      {
+        icon: BookOpen,
+        label:
+          "PDF library with page-level citations: snip a formula or diagram and send it straight to the Study Agent",
+      },
+      {
+        icon: Bot,
+        label:
+          "Study Agent answers from your own materials and cites the page it used",
+      },
+      {
+        icon: Layers,
+        label:
+          "SM-2 spaced-repetition flashcards, timed exam simulations, and a two-column Mode H-1 cram sheet for the night before",
+      },
+      {
+        icon: Code2,
+        label:
+          "Code Lab runs Python, Node.js, and SQL with an auto-grader for stdin and expected-output test cases",
+      },
+      {
+        icon: ListChecks,
+        label:
+          "Wiki notes with Markdown, LaTeX, and Mermaid, plus course roadmap, deadlines, and GPA planning",
+      },
+      {
+        icon: Database,
+        label:
+          "Your data stays portable: JSON backup, Anki CSV, .ics calendar, and Markdown export",
+      },
+    ],
+    metrics: [
+      { label: "Studios", value: "5" },
+      { label: "Code Lab", value: "3 languages" },
+      { label: "Exports", value: "4 formats" },
+      { label: "Access", value: "Private beta" },
+    ],
+  },
+  {
+    id: "candrana-api",
+    num: "00",
+    title: "CANDRANA API",
+    category: "Infrastructure",
+    year: "2026",
+    role: "Creator · Operator",
+    hue: "from-emerald-400 to-teal-600",
+    featured: true,
+    status: "Limited access · invite only",
+    tagline:
+      "One OpenAI-compatible endpoint for many models. Change the base URL and API key and existing clients keep working, with prices in rupiah and every request open to check.",
+    tags: ["API Gateway", "OpenAI-compatible", "New API", "Self-hosted"],
+    links: [{ label: "Product page", href: "https://candrana.web.id/#api" }],
+    techStack: ["New API", "Docker Compose", "Cloudflare Tunnel", "OpenAI-compatible"],
+    features: [
+      {
+        icon: Network,
+        label:
+          "A single endpoint in the OpenAI format, so SDKs and tools only need a new base URL and key",
+      },
+      {
+        icon: ListChecks,
+        label:
+          "Pay-as-you-go in rupiah, with every request listed so usage and cost can be checked",
+      },
+      {
+        icon: ShieldCheck,
+        label:
+          "Invite-only while public sign-up is closed; existing users sign in to a dashboard",
+      },
+      {
+        icon: Terminal,
+        label: "Copy-paste examples for curl, Python, and JavaScript on the product page",
+      },
+    ],
+    metrics: [
+      { label: "Format", value: "OpenAI-compatible" },
+      { label: "Billing", value: "Rupiah" },
+      { label: "Access", value: "Invite only" },
     ],
   },
   {
@@ -709,7 +805,10 @@ const projects: Project[] = [
       { label: "Parent system", value: "JWIS" },
     ],
   },
-];
+].map((project, index) => ({
+  ...project,
+  num: String(index + 1).padStart(2, "0"),
+}));
 
 const categoryOptions = [
   "All",
@@ -928,7 +1027,15 @@ function ProjectRow({
                   <div className="space-y-5">
                     {project.metrics.map((metric) => (
                       <div key={metric.label}>
-                        <div className="font-display text-3xl font-bold leading-none tracking-tight md:text-4xl">
+                        <div
+                          className={`font-display font-bold leading-none tracking-tight ${
+                            metric.value.length > 9
+                              ? "text-xl md:text-2xl"
+                              : metric.value.length > 5
+                                ? "text-2xl md:text-3xl"
+                                : "text-3xl md:text-4xl"
+                          }`}
+                        >
                           {metric.value}
                         </div>
                         <div className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -997,19 +1104,40 @@ function ArchiveControls({
   );
 }
 
-export default function Projects() {
+// Swap in the latest GitHub release version so the static fallback never goes stale.
+function withVersion(project: Project, versions: Record<string, string>): Project {
+  const version = project.repo ? versions[project.repo] : undefined;
+  if (!version) return project;
+  return {
+    ...project,
+    status: project.status?.replace(/v\d[\w.-]*/, `v${version}`),
+    metrics: project.metrics.map((m) =>
+      m.label === "Version" ? { ...m, value: version } : m,
+    ),
+  };
+}
+
+export default function Projects({
+  versions = {},
+}: {
+  versions?: Record<string, string>;
+}) {
+  const items = useMemo(
+    () => projects.map((project) => withVersion(project, versions)),
+    [versions],
+  );
   const [openProjectId, setOpenProjectId] = useState<string | null>("jwis");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
-  const featuredProjects = projects.filter((project) => project.featured);
+  const featuredProjects = items.filter((project) => project.featured);
   const archiveProjects = useMemo(
     () =>
       filterProjects(
-        projects.filter((project) => !project.featured),
+        items.filter((project) => !project.featured),
         query,
         category,
       ),
-    [category, query],
+    [category, query, items],
   );
 
   const toggleProject = (id: string) => {
@@ -1042,7 +1170,7 @@ export default function Projects() {
           </span>
           <div className="h-px flex-1 bg-border" />
           <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            ({projects.length} indexed)
+            ({items.length} indexed)
           </span>
         </div>
 

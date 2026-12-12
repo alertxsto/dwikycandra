@@ -147,6 +147,12 @@ export default function About() {
               <span className="text-foreground font-medium">
                 Luminary Memory
               </span>
+              ,{" "}
+              <span className="text-foreground font-medium">
+                Luminary Space
+              </span>
+              ,{" "}
+              <span className="text-foreground font-medium">Candrana API</span>
               , <span className="text-foreground font-medium">ZeroCode</span>,{" "}
               <span className="text-foreground font-medium">KyDev</span>, and{" "}
               <span className="text-foreground font-medium">Kasir Pintar</span>.

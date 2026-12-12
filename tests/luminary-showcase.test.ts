@@ -12,18 +12,20 @@ const aboutSource = readFileSync(
 );
 
 test("showcase reports Luminary's current release metrics", () => {
-  assert.match(projectsSource, /status: "Open source · v0\.3\.0"/);
+  assert.match(projectsSource, /status: "Open source · v0\.3\.9"/);
+  assert.match(projectsSource, /\{ label: "Version", value: "0\.3\.9" \}/);
+  assert.match(projectsSource, /repo: "alertxsto\/luminary-memory"/);
   assert.match(projectsSource, /\{ label: "Coverage", value: "83%" \}/);
   assert.match(projectsSource, /\{ label: "Tests", value: "505\+" \}/);
   assert.match(projectsSource, /\{ label: "License", value: "Apache-2\.0" \}/);
-  assert.match(projectsSource, /OpenCode adapter is in development/);
-  assert.match(projectsSource, /feature\/opencode-integration/);
+  assert.match(projectsSource, /Native plugins for Hermes, OpenCode, pi, and omp/);
   assert.match(aboutSource, /value: 505/);
   assert.match(aboutSource, /83% coverage · Luminary Memory/);
 });
 
 test("showcase avoids stale or unsupported Luminary claims", () => {
   assert.doesNotMatch(projectsSource, /v0\.2\.16|93%|370\+|Cloud tokens/);
+  assert.doesNotMatch(projectsSource, /OpenCode adapter is in development|Pi support is not shipped/);
   assert.doesNotMatch(
     projectsSource,
     /graduate into persistent context|contradiction-aware replacement/i,
