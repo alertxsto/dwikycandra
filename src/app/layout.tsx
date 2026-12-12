@@ -153,6 +153,7 @@ const jsonLd = {
         "https://github.com/alertxsto",
         "https://linkedin.com/in/dwiky-candra",
         "https://instagram.com/dky_cdr",
+        "https://candrana.web.id/dwiky-candra/",
       ],
       knowsAbout: [
         "Systems Design",

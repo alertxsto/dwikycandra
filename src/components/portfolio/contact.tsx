@@ -28,6 +28,11 @@ const socials = [
     href: "https://dwikycandra.vercel.app",
   },
   {
+    label: "Candrana",
+    value: "candrana.web.id",
+    href: "https://candrana.web.id/dwiky-candra/",
+  },
+  {
     label: "Instagram",
     value: "@dky_cdr",
     href: "https://instagram.com/dky_cdr",
