@@ -69,10 +69,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto">
         {/* Section label */}
         <div className="flex items-center gap-4 mb-16 md:mb-24">
-          <span className="font-mono text-xs uppercase tracking-widest text-accent">
-            [02]
-          </span>
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <span className="text-sm text-muted-foreground">
             About
           </span>
           <div className="flex-1 h-px bg-border" />
@@ -87,33 +84,31 @@ export default function About() {
           className="font-display font-medium tracking-[-0.03em] leading-[1.05] text-[clamp(2rem,6vw,5.5rem)] max-w-6xl"
         >
           I build{" "}
-          <span className="text-accent">
+          <span className="underline decoration-accent decoration-[0.06em] underline-offset-[0.14em]">
             systems that make complex work clearer
           </span>
           : products, interfaces, and infrastructure that help people
           understand, decide, and ship.
         </motion.h2>
 
-        {/* Stats grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border mt-20 md:mt-32 border border-border">
+        {/* Ledger: one fact per row */}
+        <div className="mt-20 md:mt-32 border-t border-border">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="bg-background p-6 md:p-10 group hover:bg-accent hover:text-accent-foreground transition-colors duration-300 cursor-default"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: i * 0.08, duration: 0.5 }}
+              className="grid grid-cols-[minmax(6.5rem,0.9fr)_2fr] items-baseline gap-x-6 border-b border-border py-6 md:grid-cols-[minmax(0,1fr)_1.2fr_1.4fr] md:py-8"
             >
-              <div className="font-display font-bold text-[clamp(2.5rem,7vw,5rem)] leading-none tracking-tight">
+              <div className="font-display text-[clamp(2.75rem,7vw,5.5rem)] font-extrabold leading-none tracking-[-0.04em] [font-stretch:75%]">
                 <Counter to={s.value} suffix={s.suffix} />
               </div>
-              <div className="mt-4 font-display font-semibold text-base md:text-xl">
-                {s.label}
-              </div>
-              <div className="mt-1 font-mono text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground group-hover:text-accent-foreground/70">
+              <div className="text-lg font-semibold md:text-2xl">{s.label}</div>
+              <p className="col-start-2 mt-1 text-sm text-muted-foreground md:col-start-auto md:mt-0 md:text-base">
                 {s.note}
-              </div>
+              </p>
             </motion.div>
           ))}
         </div>
@@ -121,9 +116,6 @@ export default function About() {
         {/* Bio */}
         <div className="grid md:grid-cols-3 gap-10 md:gap-20 mt-20 md:mt-32">
           <div className="md:col-span-1">
-            <div className="font-mono text-xs uppercase tracking-widest text-accent mb-4">
-              [Bio]
-            </div>
             <div className="font-display text-2xl md:text-3xl font-medium leading-tight">
               Systems → products → useful work.
             </div>

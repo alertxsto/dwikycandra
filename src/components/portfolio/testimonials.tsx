@@ -49,15 +49,12 @@ export default function Testimonials() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center gap-4 mb-12 md:mb-20">
-          <span className="font-mono text-xs uppercase tracking-widest text-accent">
-            [03.5]
-          </span>
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <span className="text-sm text-muted-foreground">
             Signals
           </span>
           <div className="flex-1 h-px bg-border" />
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            (04 Selected)
+          <span className="text-sm text-muted-foreground">
+            4 selected
           </span>
         </div>
 

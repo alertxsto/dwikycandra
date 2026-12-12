@@ -1,14 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import CursorGrid from "./cursor-grid";
+import HeroName from "./hero-name";
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between pt-28 md:pt-32 pb-8 px-6 md:px-10 overflow-hidden bg-grid"
+      className="relative min-h-screen flex flex-col justify-between pt-28 md:pt-32 pb-8 px-6 md:px-10 xl:pr-36 overflow-hidden bg-grid"
     >
       <CursorGrid
         className="inset-0"
@@ -21,92 +22,54 @@ export default function Hero() {
         lineWidth={1}
       />
 
-      {/* Top meta row */}
+      {/* Status */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4, duration: 0.6 }}
-        className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4 font-mono text-[10px] md:text-xs uppercase tracking-widest text-muted-foreground"
+        transition={{ delay: 0.3, duration: 0.6 }}
+        className="relative z-10 flex items-center justify-between text-sm text-muted-foreground"
       >
-        <div>
-          <span className="text-accent">[01]</span> Location
-          <br />
-          <span className="text-foreground">Indonesia, ID</span>
-        </div>
-        <div>
-          <span className="text-accent">[02]</span> Status
-          <br />
-          <span className="text-foreground">Open for work</span>
-        </div>
-        <div>
-          <span className="text-accent">[03]</span> Role
-          <br />
-          <span className="text-foreground">Systems Builder</span>
-        </div>
-        <div>
-          <span className="text-accent">[04]</span> Focus
-          <br />
-          <span className="text-foreground">Systems + Products</span>
-        </div>
+        <span className="inline-flex items-center gap-2.5">
+          <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
+          Open for work
+        </span>
+        <span>Indonesia, UTC+7</span>
       </motion.div>
 
-      {/* Giant name */}
-      <div className="flex-1 flex flex-col justify-center relative z-10">
+      <div className="relative z-10 flex flex-1 flex-col justify-center py-10">
+        <HeroName />
+
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground mt-10 mb-4 md:mt-12 md:mb-6"
-        >
-          Systems Builder × Product Engineer
-        </motion.div>
-
-        <h1 className="font-display font-bold leading-[0.85] tracking-[-0.04em]">
-          <motion.div
-            initial={{ y: 80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[clamp(3.5rem,18vw,16rem)]"
-          >
-            DWIKY
-          </motion.div>
-          <motion.div
-            initial={{ y: 80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.45, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[clamp(3.5rem,18vw,16rem)] flex items-baseline gap-2 md:gap-6 flex-wrap"
-          >
-            <span className="text-outline">CANDRA</span>
-            <motion.span
-              initial={{ scale: 0, rotate: -90 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ delay: 1.2, type: "spring", stiffness: 200 }}
-              className="inline-flex items-center justify-center w-16 h-16 md:w-28 md:h-28 rounded-full bg-accent text-accent-foreground shrink-0"
-            >
-              <ArrowUpRight
-                size={48}
-                strokeWidth={2.5}
-                className="md:w-12 md:h-12 w-8 h-8"
-              />
-            </motion.span>
-          </motion.div>
-        </h1>
-
-        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.6 }}
-          className="mt-8 md:mt-12 max-w-2xl text-base md:text-xl text-muted-foreground leading-relaxed"
+          transition={{ delay: 0.7, duration: 0.6 }}
+          className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[minmax(0,34rem)_auto] md:items-end md:justify-between"
         >
-          I design and ship{" "}
-          <span className="text-foreground font-medium">
-            systems that make complex work clear
-          </span>
-          : from operational tools and data products to interfaces that help
-          people decide and move. Research{" "}
-          <span className="text-accent">→</span> build{" "}
-          <span className="text-accent">→</span> ship.
-        </motion.p>
+          <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
+            I design and ship{" "}
+            <span className="font-medium text-foreground">
+              systems that make complex work clear
+            </span>
+            , from operational tools and data products to interfaces that help
+            people decide and move. Research, build, ship.
+          </p>
+          <div className="flex items-center gap-3 text-sm font-medium">
+            <a
+              href="#work"
+              data-cursor="hover"
+              className="rounded-full bg-accent px-5 py-3 text-accent-foreground transition-transform hover:-translate-y-0.5"
+            >
+              See the work
+            </a>
+            <a
+              href="#contact"
+              data-cursor="hover"
+              className="rounded-full border border-border px-5 py-3 transition-colors hover:border-foreground"
+            >
+              Get in touch
+            </a>
+          </div>
+        </motion.div>
       </div>
 
       {/* Bottom row */}

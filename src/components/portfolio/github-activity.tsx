@@ -128,9 +128,6 @@ export default function GithubActivity() {
 
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_240px] md:items-end md:gap-20">
           <div>
-            <p className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-accent">
-              A visible trail of the work
-            </p>
             <h2 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,6rem)] font-medium leading-[0.92] tracking-[-0.06em]">
               Keep shipping. Let the trail speak.
             </h2>

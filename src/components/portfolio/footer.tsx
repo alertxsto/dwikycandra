@@ -16,7 +16,7 @@ export default function Footer() {
 
       {/* Giant footer text */}
       <div className="overflow-hidden px-6 md:px-10 pt-16 md:pt-24">
-        <div className="font-display font-bold tracking-[-0.04em] leading-none text-[clamp(4rem,18vw,16rem)] text-outline">
+        <div className="font-display font-extrabold uppercase tracking-[0.005em] leading-[0.8] [font-stretch:84%] text-[clamp(4rem,18vw,16rem)] text-foreground/[0.16]">
           DWIKY
         </div>
       </div>

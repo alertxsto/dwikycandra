@@ -77,10 +77,7 @@ export default function Contact() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex items-center gap-4 mb-12 md:mb-20">
-          <span className="font-mono text-xs uppercase tracking-widest text-accent">
-            [06]
-          </span>
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <span className="text-sm text-muted-foreground">
             Contact
           </span>
           <div className="flex-1 h-px bg-border" />
@@ -93,7 +90,7 @@ export default function Contact() {
           transition={{ duration: 0.7 }}
           className="text-center"
         >
-          <div className="font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground mb-8">
+          <div className="text-base md:text-lg text-muted-foreground mb-8">
             Need a system to make the hard part clearer?
           </div>
 

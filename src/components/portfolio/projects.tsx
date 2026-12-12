@@ -1162,15 +1162,12 @@ export default function Projects({
       />
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-12 flex items-center gap-4 md:mb-20">
-          <span className="font-mono text-xs uppercase tracking-widest text-accent">
-            [03]
-          </span>
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            Selected Work
+          <span className="text-sm text-muted-foreground">
+            Selected work
           </span>
           <div className="h-px flex-1 bg-border" />
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            ({items.length} indexed)
+          <span className="text-sm text-muted-foreground">
+            {items.length} projects
           </span>
         </div>
 

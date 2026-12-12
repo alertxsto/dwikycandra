@@ -190,10 +190,7 @@ export default function Skills() {
                         <div className="py-24 md:py-40 px-6 md:px-10">
                                 <div className="max-w-7xl mx-auto">
                                         <div className="flex items-center gap-4 mb-12 md:mb-20">
-                                                <span className="font-mono text-xs uppercase tracking-widest text-accent">
-                                                        [04]
-                                                </span>
-                                                <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                                                <span className="text-sm text-muted-foreground">
                                                         Capabilities
                                                 </span>
                                                 <div className="flex-1 h-px bg-border" />
