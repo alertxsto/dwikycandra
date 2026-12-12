@@ -12,7 +12,7 @@ const products = [
 ];
 
 const type =
-  "block font-display font-extrabold uppercase leading-[0.8] tracking-[0.005em] text-[clamp(4.5rem,25vw,10rem)] md:text-[clamp(5rem,15.5vw,21rem)] [font-stretch:84%]";
+  "block font-display font-extrabold uppercase leading-[0.8] tracking-[0.005em] text-[clamp(4.5rem,25vw,10rem)] md:text-[clamp(5rem,15.3vw,21rem)] xl:text-[min(14vw,17rem)] [font-stretch:84%]";
 
 // The resting letters are a dim solid: variable-font outlines show their overlapping contours.
 function Name({ fill }: { fill?: boolean }) {

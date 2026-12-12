@@ -241,17 +241,6 @@ export default function Skills() {
                                                                                         g.title
                                                                                 }
                                                                         </h3>
-                                                                        <span className="font-mono text-xs text-muted-foreground">
-                                                                                (
-                                                                                {String(
-                                                                                        gi +
-                                                                                                1,
-                                                                                ).padStart(
-                                                                                        2,
-                                                                                        "0",
-                                                                                )}
-                                                                                )
-                                                                        </span>
                                                                 </div>
                                                                 <ul className="flex flex-wrap gap-2 md:gap-3">
                                                                         {g.items.map(

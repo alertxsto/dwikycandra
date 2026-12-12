@@ -97,14 +97,14 @@ function CertRow({ c, index, isOpen, onToggle }: { c: Cert; index: number; isOpe
       >
         <div className="relative z-[2] flex items-baseline justify-between gap-4 md:gap-8 flex-wrap">
           <div className="flex items-baseline gap-3 md:gap-6 flex-1 min-w-0">
-            <span className="font-mono text-xs md:text-sm text-muted-foreground group-hover:text-accent-foreground shrink-0">
-              ({c.num})
+            <span className="text-sm md:text-base text-muted-foreground tabular-nums group-hover:text-accent-foreground shrink-0">
+              {c.num}
             </span>
             <div className="min-w-0 flex-1">
               <div className="text-xs md:text-xs text-accent mb-1.5">
                 {c.issuer}
               </div>
-              <h4 className="font-display font-semibold text-xl md:text-3xl tracking-tight leading-tight group-hover:translate-x-1 transition-transform duration-300">
+              <h4 className="font-display font-semibold text-xl md:text-4xl tracking-[-0.02em] leading-tight group-hover:translate-x-1 transition-transform duration-300">
                 {c.title}
               </h4>
             </div>
@@ -112,7 +112,7 @@ function CertRow({ c, index, isOpen, onToggle }: { c: Cert; index: number; isOpe
 
           <div className="flex items-baseline gap-4 md:gap-6 shrink-0">
             <div className="text-right">
-              <div className="font-display font-bold text-2xl md:text-4xl leading-none tracking-tight text-accent">
+              <div className="font-display font-extrabold [font-stretch:84%] text-3xl md:text-5xl leading-none tracking-[0.005em] text-accent">
                 {c.metric}
               </div>
               <div className="text-[9px] md:text-xs text-muted-foreground mt-1">
